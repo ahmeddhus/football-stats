@@ -192,6 +192,8 @@ def render_compare(comp, out: Path, theme: str = "light") -> Path:
 
     league = LEAGUES.get(comp.league, {}).get("name", comp.league)
     title = f"{comp.team}: {_what(comp.side, comp.stat)} per match"
+    if len(groups) == 1:
+        title = f"{comp.team}: {_what(comp.side, comp.stat)} from {GROUP_LABELS[groups[0]]} per match"
     fig.text(0.03, 0.955, title, fontsize=15, fontweight="bold", color=th["text"], va="top")
     better = "fewer is better" if comp.side == "against" else "more is better"
     fig.text(0.03, 0.895, f"{league} · {' vs '.join(season_label(s.season, comp.calendar) for s in seasons)}"
