@@ -96,7 +96,7 @@ def cmd_compare(a: argparse.Namespace) -> int:
     out = Path(a.out) if a.out else ROOT / "output" / (slug(
         "compare", comp.team, a.league, *[metrics.season_label(s, cal) for s in seasons],
         a.stat, a.side, *groups, source, a.theme) + ".png")
-    charts.render_compare(comp, out, theme=a.theme)
+    charts.render_compare(comp, out, theme=a.theme, title=a.title)
     return _emit(comp.to_dict(), out, notes)
 
 
@@ -116,7 +116,7 @@ def cmd_change(a: argparse.Namespace) -> int:
     out = Path(a.out) if a.out else ROOT / "output" / (slug(
         "change", a.league, metrics.season_label(before, cal), metrics.season_label(after, cal),
         a.stat, a.side, a.situation, ch.focus, source, a.theme) + ".png")
-    charts.render_change(ch, out, theme=a.theme)
+    charts.render_change(ch, out, theme=a.theme, title=a.title)
     return _emit(ch.to_dict(), out, notes)
 
 
@@ -140,7 +140,7 @@ def cmd_xg(a: argparse.Namespace) -> int:
         slug(a.league, metrics.season_label(season, cal), a.stat, a.side, a.situation,
              "per-match" if a.per_match else "", res.focus, source, a.theme)
         + ".png")
-    charts.render(res, out, theme=a.theme)
+    charts.render(res, out, theme=a.theme, title=a.title)
     payload = res.to_dict()
     payload["image"] = str(out)
     if notes:
@@ -167,6 +167,7 @@ def main(argv: list[str] | None = None) -> int:
     x.add_argument("--team", help="Team to highlight (nicknames like 'Spurs' work)")
     x.add_argument("--per-match", action="store_true", help="Divide by matches played")
     x.add_argument("--theme", default="light", choices=list(charts.THEMES))
+    x.add_argument("--title", help="Custom chart title (default: generated from the question)")
     x.add_argument("--out", help="PNG path (default: output/<auto-name>.png)")
     x.add_argument("--top", type=int, help="Only print the top N rows in the JSON (chart keeps all)")
     x.add_argument("--refresh", action="store_true", help="Ignore the 6-hour cache")
@@ -195,6 +196,7 @@ def main(argv: list[str] | None = None) -> int:
         q.add_argument("--side", default="against", choices=["for", "against"])
         q.add_argument("--stat", default="xG", choices=list(metrics.STATS))
         q.add_argument("--theme", default="light", choices=list(charts.THEMES))
+        q.add_argument("--title", help="Custom chart title (default: generated from the question)")
         q.add_argument("--out", help="PNG path (default: output/<auto-name>.png)")
         q.add_argument("--refresh", action="store_true", help="Ignore the cache")
         q.add_argument("--sample", action="store_true", help="Use bundled fake data (testing)")

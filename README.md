@@ -75,6 +75,7 @@ FotMob xG aren't comparable.
 | `--team` | team to highlight; nicknames like `Spurs`, `Man Utd` and `Wolves` work |
 | `--per-match` | divide by matches played |
 | `--theme` | `light` or `dark` |
+| `--title` | custom chart title (every command) |
 | `--refresh` | skip the 6-hour cache |
 | `--sample` | bundled **fake** data for testing (image is stamped "SAMPLE DATA") |
 

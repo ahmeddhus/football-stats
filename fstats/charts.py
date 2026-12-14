@@ -55,7 +55,7 @@ def title_for(res: Result) -> str:
     return f"{what} {verb} from {GROUP_LABELS[res.group]}{per}"
 
 
-def render(res: Result, out: Path, theme: str = "light") -> Path:
+def render(res: Result, out: Path, theme: str = "light", title: str | None = None) -> Path:
     th = THEMES[theme]
     rows = res.rows
     n = len(rows)
@@ -98,7 +98,7 @@ def render(res: Result, out: Path, theme: str = "light") -> Path:
 
     # Header
     league = LEAGUES.get(res.league, {}).get("name", res.league)
-    fig.text(0.02, 1 - 0.32 / fig_h, _cap(title_for(res)),
+    fig.text(0.02, 1 - 0.32 / fig_h, title or _cap(title_for(res)),
              fontsize=16, fontweight="bold", color=th["text"], va="top")
     sub = f"{league} {season_label(res.season, res.calendar)} · ranked, most at the top"
     if res.focus:
@@ -156,7 +156,7 @@ def _group_name(g: str) -> str:
     return name[0].upper() + name[1:]
 
 
-def render_compare(comp, out: Path, theme: str = "light") -> Path:
+def render_compare(comp, out: Path, theme: str = "light", title: str | None = None) -> Path:
     """Grouped bars: one team's per-match value per situation, per season, with league averages."""
     th = THEMES[theme]
     seasons = comp.seasons[-2:] if len(comp.seasons) > 2 else comp.seasons
@@ -191,10 +191,10 @@ def render_compare(comp, out: Path, theme: str = "light") -> Path:
     ax.set_ylim(0, top * 1.12 or 1)
 
     league = LEAGUES.get(comp.league, {}).get("name", comp.league)
-    title = f"{comp.team}: {_what(comp.side, comp.stat)} per match"
+    default = f"{comp.team}: {_what(comp.side, comp.stat)} per match"
     if len(groups) == 1:
-        title = f"{comp.team}: {_what(comp.side, comp.stat)} from {GROUP_LABELS[groups[0]]} per match"
-    fig.text(0.03, 0.955, title, fontsize=15, fontweight="bold", color=th["text"], va="top")
+        default = f"{comp.team}: {_what(comp.side, comp.stat)} from {GROUP_LABELS[groups[0]]} per match"
+    fig.text(0.03, 0.955, title or default, fontsize=15, fontweight="bold", color=th["text"], va="top")
     better = "fewer is better" if comp.side == "against" else "more is better"
     fig.text(0.03, 0.895, f"{league} · {' vs '.join(season_label(s.season, comp.calendar) for s in seasons)}"
              f" · {better} · rank among {seasons[-1].teams} teams under each bar",
@@ -214,7 +214,7 @@ def render_compare(comp, out: Path, theme: str = "light") -> Path:
     return out
 
 
-def render_change(ch, out: Path, theme: str = "light") -> Path:
+def render_change(ch, out: Path, theme: str = "light", title: str | None = None) -> Path:
     """Diverging bars: each team's change in a per-match value between two seasons."""
     th = THEMES[theme]
     cols = CHANGE_COLOURS[theme]
@@ -248,8 +248,8 @@ def render_change(ch, out: Path, theme: str = "light") -> Path:
 
     league = LEAGUES.get(ch.league, {}).get("name", ch.league)
     s_from, s_to = season_label(ch.before, ch.calendar), season_label(ch.after, ch.calendar)
-    title = f"Change in {_what(ch.side, ch.stat)} from {GROUP_LABELS[ch.group]} per match"
-    fig.text(0.02, 1 - 0.3 / fig_h, _cap(title), fontsize=15, fontweight="bold",
+    default = f"Change in {_what(ch.side, ch.stat)} from {GROUP_LABELS[ch.group]} per match"
+    fig.text(0.02, 1 - 0.3 / fig_h, title or _cap(default), fontsize=15, fontweight="bold",
              color=th["text"], va="top")
     sub = f"{league} · {s_to} vs {s_from}"
     if ch.focus:

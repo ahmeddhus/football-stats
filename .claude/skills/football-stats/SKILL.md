@@ -57,6 +57,7 @@ The chart footer and the JSON `source` field say which one was used.
 | per game / per 90 / per match | `--per-match` |
 | one team is named ("how did Arsenal...") | `--team "<name>"` (nicknames like Spurs, Man Utd, Wolves work); it is highlighted |
 | dark image / dark mode | `--theme dark` |
+| a specific title for the image | `--title "<their exact words>"` (works with every command) |
 
 If the question is ambiguous (e.g. "free kicks" could mean direct or all set
 pieces), pick the most likely option and say which one you used.
