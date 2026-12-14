@@ -21,14 +21,6 @@ from pathlib import Path
 import requests
 
 BASE = "https://understat.com"
-LEAGUES = {
-    "EPL": "Premier League",
-    "La_liga": "La Liga",
-    "Bundesliga": "Bundesliga",
-    "Serie_A": "Serie A",
-    "Ligue_1": "Ligue 1",
-    "RFPL": "Russian Premier League",
-}
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "

@@ -50,17 +50,24 @@ ALIASES = {
     "brighton & hove albion": "Brighton", "west ham united": "West Ham",
     "barca": "Barcelona", "atleti": "Atletico Madrid", "bayern": "Bayern Munich",
     "psg": "Paris Saint Germain", "inter milan": "Inter", "spurs fc": "Tottenham",
+    "bournemouth": "AFC Bournemouth", "brighton": "Brighton & Hove Albion",
+    "leeds": "Leeds United", "ahly": "Al Ahly", "zamalek": "Zamalek",
 }
 
 
-def current_season(today: date | None = None) -> int:
-    """Understat labels a season by its starting year (2026 = 2026/27)."""
+def current_season(today: date | None = None, calendar: bool = False) -> int:
+    """Seasons are labelled by their starting year (2026 = 2026/27).
+
+    Calendar-year leagues (e.g. MLS) just use the year.
+    """
     today = today or date.today()
+    if calendar:
+        return today.year
     return today.year if today.month >= 7 else today.year - 1
 
 
-def season_label(season: int) -> str:
-    return f"{season}/{str(season + 1)[-2:]}"
+def season_label(season: int, calendar: bool = False) -> str:
+    return str(season) if calendar else f"{season}/{str(season + 1)[-2:]}"
 
 
 def match_team(query: str, titles: list[str]) -> str:
@@ -68,8 +75,11 @@ def match_team(query: str, titles: list[str]) -> str:
     by_lower = {t.lower(): t for t in titles}
     if q in by_lower:
         return by_lower[q]
-    if q in ALIASES and ALIASES[q].lower() in by_lower:
-        return by_lower[ALIASES[q].lower()]
+    if q in ALIASES:
+        target = ALIASES[q].lower()
+        if target in by_lower:
+            return by_lower[target]
+        q = target
     starts = [t for t in titles if t.lower().startswith(q) or q in t.lower()]
     if len(starts) == 1:
         return starts[0]
@@ -102,6 +112,8 @@ class Result:
     rows: list[Row] = field(default_factory=list)
     focus: str | None = None
     sample: bool = False
+    source: str = "understat"
+    calendar: bool = False
 
     @property
     def parts(self) -> list[str]:
@@ -109,7 +121,8 @@ class Result:
 
     def to_dict(self) -> dict:
         d = {
-            "league": self.league, "season": season_label(self.season), "situation": self.group,
+            "league": self.league, "season": season_label(self.season, self.calendar),
+            "source": self.source, "situation": self.group,
             "side": self.side, "stat": self.stat, "per_match": self.per_match,
             "sample_data": self.sample,
             "table": [
@@ -126,7 +139,8 @@ class Result:
 
 def build(league_stats: list[dict], *, league: str, season: int, group: str = "set_pieces",
           side: str = "against", stat: str = "xG", per_match: bool = False,
-          team: str | None = None, sample: bool = False) -> Result:
+          team: str | None = None, sample: bool = False, source: str = "understat",
+          calendar: bool = False) -> Result:
     if group not in GROUPS:
         raise ValueError(f"Unknown situation '{group}'. Options: {', '.join(GROUPS)}")
     if side not in ("for", "against"):
@@ -150,4 +164,5 @@ def build(league_stats: list[dict], *, league: str, season: int, group: str = "s
 
     focus = match_team(team, [r.team for r in rows]) if team else None
     return Result(league=league, season=season, group=group, side=side, stat=stat,
-                  per_match=per_match, rows=rows, focus=focus, sample=sample)
+                  per_match=per_match, rows=rows, focus=focus, sample=sample,
+                  source=source, calendar=calendar)

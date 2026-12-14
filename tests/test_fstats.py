@@ -65,3 +65,57 @@ def test_cli_sample(tmp_path, capsys):
     data = json.loads(capsys.readouterr().out)
     assert data["focus"]["team"] == "Chelsea" and data["sample_data"] is True
     assert out.exists()
+
+
+# ---- FotMob ----
+from fstats.sources import fotmob  # noqa: E402
+
+
+def _match(home, away, shots):
+    return {"home": {"id": home, "name": f"T{home}"}, "away": {"id": away, "name": f"T{away}"},
+            "has_shotmap": True, "shots": shots}
+
+
+def test_fotmob_aggregate_for_and_against():
+    matches = [
+        _match(1, 2, [
+            {"team": 1, "xg": 0.3, "goal": True, "situation": "FromCorner"},
+            {"team": 1, "xg": 0.1, "goal": False, "situation": "ThrowInSetPiece"},
+            {"team": 2, "xg": 0.76, "goal": True, "situation": "Penalty"},
+            {"team": 2, "xg": 0.2, "goal": False, "situation": "FastBreak"},
+        ]),
+        _match(2, 3, [{"team": 3, "xg": 0.05, "goal": False, "situation": "FreeKick"}]),
+        {**_match(1, 3, []), "has_shotmap": False},
+    ]
+    by = {t["team"]: t for t in fotmob.aggregate(matches)}
+    assert by["T1"]["matches"] == 1 and by["T2"]["matches"] == 2
+    s1, s2 = by["T1"]["situation"], by["T2"]["situation"]
+    assert s1["FromCorner"]["xG"] == 0.3 and s1["FromCorner"]["goals"] == 1
+    assert s1["SetPiece"]["xG"] == 0.1                      # throw-in set piece
+    assert s2["FromCorner"]["against"]["xG"] == 0.3
+    assert s2["SetPiece"]["against"]["shots"] == 1
+    assert s1["Penalty"]["against"]["goals"] == 1
+    assert s1["OpenPlay"]["against"]["xG"] == 0.2           # fast break counts as open play
+    assert s2["DirectFreekick"]["against"]["xG"] == 0.05
+    total_for = sum(s["xG"] for t in by.values() for s in t["situation"].values())
+    total_against = sum(s["against"]["xG"] for t in by.values() for s in t["situation"].values())
+    assert total_for == pytest.approx(total_against)
+
+
+def test_fotmob_next_data():
+    html = '<script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"a":1}}}</script>'
+    assert fotmob.next_data(html) == {"a": 1}
+    with pytest.raises(Exception):
+        fotmob.next_data("<html></html>")
+
+
+def test_calendar_seasons():
+    assert metrics.current_season(date(2026, 12, 14), calendar=True) == 2026
+    assert metrics.season_label(2026, calendar=True) == "2026"
+    assert fotmob.season_param(2026) == "2026/2027"
+    assert fotmob.season_param(2026, calendar=True) == "2026"
+
+
+def test_spurs_alias_matches_fotmob_name():
+    assert metrics.match_team("Spurs", ["Tottenham Hotspur", "Arsenal"]) == "Tottenham Hotspur"
+    assert metrics.match_team("brighton", ["Brighton & Hove Albion", "Arsenal"]) == "Brighton & Hove Albion"

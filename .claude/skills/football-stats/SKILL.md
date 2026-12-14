@@ -1,12 +1,22 @@
 ---
 name: football-stats
-description: Answer football (soccer) statistics questions with a blog-ready image. Use whenever the user asks for xG, goals or shots for or against teams, broken down by situation (set pieces, corners, free kicks, penalties, open play), in the Premier League, La Liga, Bundesliga, Serie A, Ligue 1 or Russian Premier League, e.g. "find the xG each team conceded from set pieces in the Premier League this season".
+description: Answer football (soccer) statistics questions with a blog-ready image. Use whenever the user asks for xG, goals or shots for or against teams, broken down by situation (set pieces, corners, free kicks, penalties, open play), in the Premier League, Championship, La Liga, Bundesliga, Serie A, Ligue 1, Eredivisie, Liga Portugal, Russian, Saudi or Egyptian Premier League, MLS, Champions League or Europa League, e.g. "find the xG each team conceded from set pieces in the Premier League this season".
 ---
 
 # Football stats -> image
 
-This repo answers a stats question by running one command that fetches free data
-from Understat, ranks every team in the league, and saves a PNG chart.
+This repo answers a stats question by running one command that fetches free data,
+ranks every team in the league, and saves a PNG chart.
+
+Two free sources, chosen automatically (`--source auto`, the default):
+1. **Understat** (its own xG model) for the leagues it covers, when it is up.
+2. **FotMob** (Opta xG, added up from every match's shot map) as the fallback, and
+   for every league Understat doesn't cover. The first run of a league-season
+   downloads each finished match once (about 1-2 s per match, so a few minutes);
+   later runs only fetch new matches.
+
+The two providers use different xG models, so their numbers differ a little.
+The chart footer and the JSON `source` field say which one was used.
 
 ## 1. Translate the question into options
 
@@ -18,6 +28,15 @@ from Understat, ranks every team in the league, and saves a PNG chart.
 | Serie A | `--league Serie_A` |
 | Ligue 1 | `--league Ligue_1` |
 | Russian league | `--league RFPL` |
+| Championship | `--league Championship` |
+| Eredivisie | `--league Eredivisie` |
+| Portuguese league | `--league Primeira_Liga` |
+| Saudi league | `--league Saudi_Pro_League` |
+| Egyptian league | `--league Egyptian_Premier_League` |
+| MLS | `--league MLS` (seasons are calendar years: `--season 2026`) |
+| Champions League | `--league Champions_League` |
+| Europa League | `--league Europa_League` |
+| "Understat numbers" / "FotMob numbers" | `--source understat` / `--source fotmob` |
 | "this season" or no season | `--season current` |
 | "last season" | `--season <current start year - 1>` (2026/27 is `2026`) |
 | a named season, e.g. 2024/25 | `--season 2024` |
@@ -30,7 +49,7 @@ from Understat, ranks every team in the league, and saves a PNG chart.
 | set pieces including penalties | `--situation set_pieces_incl_pens` |
 | corners | `--situation corners` |
 | free kicks (shots straight from a free kick) | `--situation direct_free_kicks` |
-| indirect free kicks / other set pieces | `--situation indirect_set_pieces` |
+| indirect free kicks / other set pieces | `--situation indirect_set_pieces` (on FotMob this includes throw-in set pieces) |
 | penalties | `--situation penalties` |
 | open play | `--situation open_play` |
 | non-penalty xG | `--situation non_penalty` |
@@ -54,9 +73,12 @@ The command prints JSON: the ranked `table`, `focus` (the named team, if any) an
 `image` (the PNG path). Data is cached for 6 hours in `data/cache/`; add
 `--refresh` when the user wants the very latest numbers.
 
+Give the command a long timeout (10 minutes) the first time a league-season is
+fetched from FotMob. If the JSON has `notes`, the fallback was used; tell the user
+which source the numbers come from.
+
 If it prints `{"error": ...}`:
-- **Understat unavailable / maintenance page**: tell the user Understat is down
-  and to try later. Never make numbers up. `--sample` renders with fake data
+- **Both sources unavailable**: tell the user and suggest trying later. Never make numbers up. `--sample` renders with fake data
   (stamped "SAMPLE DATA") only when the user explicitly asks for a test image.
 - **No team matches**: the error lists the valid team names; pick the right one and rerun.
 
@@ -68,6 +90,7 @@ If it prints `{"error": ...}`:
    team's value and rank if there is one), the totals, and what the situation
    covers (e.g. "set pieces = corners, indirect set pieces and direct free kicks;
    penalties excluded").
-3. Mention the data source (Understat) and that numbers are as of today.
+3. Mention the data source (Understat or FotMob/Opta) and that numbers are as of today.
 
-Understat only has these six leagues. For other competitions, say so instead of guessing.
+Only the leagues listed above are set up. For another competition, say so instead
+of guessing; it can be added in `fstats/leagues.py` with its FotMob league id.

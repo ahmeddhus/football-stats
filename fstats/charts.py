@@ -11,7 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 from .metrics import GROUP_LABELS, SITUATIONS, STATS, Result, season_label  # noqa: E402
-from .sources.understat import LEAGUES  # noqa: E402
+from .leagues import LEAGUES, SOURCE_NAMES  # noqa: E402
 
 # Fixed colour per situation (colour follows the situation, whatever the question).
 # Checked for colour-blind separation in the stacking order used by GROUPS.
@@ -97,15 +97,15 @@ def render(res: Result, out: Path, theme: str = "light") -> Path:
         s.set_visible(False)
 
     # Header
-    league = LEAGUES.get(res.league, res.league)
+    league = LEAGUES.get(res.league, {}).get("name", res.league)
     fig.text(0.02, 1 - 0.32 / fig_h, _cap(title_for(res)),
              fontsize=16, fontweight="bold", color=th["text"], va="top")
-    sub = f"{league} {season_label(res.season)} · ranked, most at the top"
+    sub = f"{league} {season_label(res.season, res.calendar)} · ranked, most at the top"
     if res.focus:
         f = next(r for r in rows if r.team == res.focus)
         val = f.value(res.per_match)
         unit = res.stat if res.stat != "goals" else "goals"
-        sub = (f"{league} {season_label(res.season)} · {res.focus}: {val:.2f} {unit}, "
+        sub = (f"{league} {season_label(res.season, res.calendar)} · {res.focus}: {val:.2f} {unit}, "
                f"{rank_phrase(f.rank, n)} ({f.matches} matches)")
     fig.text(0.02, 1 - 0.78 / fig_h, sub, fontsize=10.5, color=th["muted"], va="top")
 
@@ -116,7 +116,7 @@ def render(res: Result, out: Path, theme: str = "light") -> Path:
                    fontsize=9, labelcolor=th["text"], handlelength=1.1, handleheight=0.9,
                    columnspacing=1.4)
 
-    foot = f"Data: Understat · generated {date.today():%d %b %Y}"
+    foot = f"Data: {SOURCE_NAMES.get(res.source, res.source)} · generated {date.today():%d %b %Y}"
     if res.sample:
         foot = "SAMPLE DATA, NOT REAL STATISTICS · " + foot
     fig.text(0.02, 0.2 / fig_h, foot, fontsize=8, color=th["muted"],
