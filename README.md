@@ -97,3 +97,13 @@ fstats/charts.py              PNG rendering (light/dark)
 fstats/cli.py                 `python -m fstats ...`
 .claude/skills/football-stats the plain-English skill
 ```
+
+## Data sources and license
+
+The code is MIT-licensed (see [LICENSE](LICENSE)). The data is not: every number comes
+from [Understat](https://understat.com) or [FotMob](https://www.fotmob.com) and belongs to
+them (FotMob's xG is supplied by Opta). This project is not affiliated with or endorsed by
+either site. Use it for personal, non-commercial analysis, keep requests light (it caches
+for 6 hours and only fetches new matches), credit the source on anything you publish (the
+chart footer already does), and follow each site's terms of use. The test fixture in
+`tests/fixtures/` is fake data.
