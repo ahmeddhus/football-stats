@@ -1,0 +1,1122 @@
+[
+ {
+  "team": "Arsenal",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 161,
+    "goals": 19,
+    "xG": 18.9843,
+    "against": {
+     "shots": 126,
+     "goals": 11,
+     "xG": 10.4451
+    }
+   },
+   "FromCorner": {
+    "shots": 29,
+    "goals": 4,
+    "xG": 2.416,
+    "against": {
+     "shots": 24,
+     "goals": 1,
+     "xG": 1.476
+    }
+   },
+   "SetPiece": {
+    "shots": 10,
+    "goals": 1,
+    "xG": 0.8203,
+    "against": {
+     "shots": 9,
+     "goals": 0,
+     "xG": 1.0021
+    }
+   },
+   "DirectFreekick": {
+    "shots": 5,
+    "goals": 1,
+    "xG": 0.2946,
+    "against": {
+     "shots": 2,
+     "goals": 0,
+     "xG": 0.1146
+    }
+   },
+   "Penalty": {
+    "shots": 1,
+    "goals": 2,
+    "xG": 0.7614,
+    "against": {
+     "shots": 2,
+     "goals": 2,
+     "xG": 1.5451
+    }
+   }
+  }
+ },
+ {
+  "team": "Aston Villa",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 159,
+    "goals": 17,
+    "xG": 16.2832,
+    "against": {
+     "shots": 133,
+     "goals": 14,
+     "xG": 13.7341
+    }
+   },
+   "FromCorner": {
+    "shots": 29,
+    "goals": 2,
+    "xG": 1.853,
+    "against": {
+     "shots": 36,
+     "goals": 1,
+     "xG": 2.2458
+    }
+   },
+   "SetPiece": {
+    "shots": 25,
+    "goals": 2,
+    "xG": 2.2845,
+    "against": {
+     "shots": 22,
+     "goals": 1,
+     "xG": 1.9377
+    }
+   },
+   "DirectFreekick": {
+    "shots": 4,
+    "goals": 0,
+    "xG": 0.2439,
+    "against": {
+     "shots": 6,
+     "goals": 1,
+     "xG": 0.3345
+    }
+   },
+   "Penalty": {
+    "shots": 3,
+    "goals": 4,
+    "xG": 2.3059,
+    "against": {
+     "shots": 0,
+     "goals": 0,
+     "xG": 0.0
+    }
+   }
+  }
+ },
+ {
+  "team": "Bournemouth",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 163,
+    "goals": 14,
+    "xG": 14.0309,
+    "against": {
+     "shots": 125,
+     "goals": 14,
+     "xG": 14.8101
+    }
+   },
+   "FromCorner": {
+    "shots": 35,
+    "goals": 4,
+    "xG": 2.9022,
+    "against": {
+     "shots": 28,
+     "goals": 2,
+     "xG": 2.0609
+    }
+   },
+   "SetPiece": {
+    "shots": 23,
+    "goals": 2,
+    "xG": 2.2769,
+    "against": {
+     "shots": 10,
+     "goals": 1,
+     "xG": 1.1723
+    }
+   },
+   "DirectFreekick": {
+    "shots": 3,
+    "goals": 1,
+    "xG": 0.1255,
+    "against": {
+     "shots": 9,
+     "goals": 0,
+     "xG": 0.4368
+    }
+   },
+   "Penalty": {
+    "shots": 2,
+    "goals": 1,
+    "xG": 1.5214,
+    "against": {
+     "shots": 1,
+     "goals": 1,
+     "xG": 0.7783
+    }
+   }
+  }
+ },
+ {
+  "team": "Brentford",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 147,
+    "goals": 15,
+    "xG": 16.2772,
+    "against": {
+     "shots": 151,
+     "goals": 16,
+     "xG": 14.4833
+    }
+   },
+   "FromCorner": {
+    "shots": 33,
+    "goals": 2,
+    "xG": 2.0864,
+    "against": {
+     "shots": 35,
+     "goals": 1,
+     "xG": 2.489
+    }
+   },
+   "SetPiece": {
+    "shots": 21,
+    "goals": 2,
+    "xG": 2.3772,
+    "against": {
+     "shots": 21,
+     "goals": 3,
+     "xG": 2.5058
+    }
+   },
+   "DirectFreekick": {
+    "shots": 8,
+    "goals": 0,
+    "xG": 0.5499,
+    "against": {
+     "shots": 4,
+     "goals": 1,
+     "xG": 0.1782
+    }
+   },
+   "Penalty": {
+    "shots": 0,
+    "goals": 0,
+    "xG": 0.0,
+    "against": {
+     "shots": 2,
+     "goals": 0,
+     "xG": 1.5369
+    }
+   }
+  }
+ },
+ {
+  "team": "Brighton",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 188,
+    "goals": 18,
+    "xG": 17.8168,
+    "against": {
+     "shots": 136,
+     "goals": 15,
+     "xG": 14.6363
+    }
+   },
+   "FromCorner": {
+    "shots": 37,
+    "goals": 4,
+    "xG": 3.1894,
+    "against": {
+     "shots": 32,
+     "goals": 4,
+     "xG": 3.0714
+    }
+   },
+   "SetPiece": {
+    "shots": 25,
+    "goals": 2,
+    "xG": 2.2405,
+    "against": {
+     "shots": 11,
+     "goals": 1,
+     "xG": 1.0348
+    }
+   },
+   "DirectFreekick": {
+    "shots": 5,
+    "goals": 0,
+    "xG": 0.2101,
+    "against": {
+     "shots": 4,
+     "goals": 0,
+     "xG": 0.1732
+    }
+   },
+   "Penalty": {
+    "shots": 0,
+    "goals": 0,
+    "xG": 0.0,
+    "against": {
+     "shots": 0,
+     "goals": 0,
+     "xG": 0.0
+    }
+   }
+  }
+ },
+ {
+  "team": "Burnley",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 129,
+    "goals": 15,
+    "xG": 14.8316,
+    "against": {
+     "shots": 139,
+     "goals": 16,
+     "xG": 14.6473
+    }
+   },
+   "FromCorner": {
+    "shots": 37,
+    "goals": 2,
+    "xG": 2.759,
+    "against": {
+     "shots": 45,
+     "goals": 5,
+     "xG": 3.5785
+    }
+   },
+   "SetPiece": {
+    "shots": 23,
+    "goals": 1,
+    "xG": 2.1664,
+    "against": {
+     "shots": 11,
+     "goals": 2,
+     "xG": 1.1823
+    }
+   },
+   "DirectFreekick": {
+    "shots": 9,
+    "goals": 0,
+    "xG": 0.5838,
+    "against": {
+     "shots": 2,
+     "goals": 1,
+     "xG": 0.0923
+    }
+   },
+   "Penalty": {
+    "shots": 2,
+    "goals": 2,
+    "xG": 1.5288,
+    "against": {
+     "shots": 0,
+     "goals": 0,
+     "xG": 0.0
+    }
+   }
+  }
+ },
+ {
+  "team": "Chelsea",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 131,
+    "goals": 13,
+    "xG": 14.1281,
+    "against": {
+     "shots": 166,
+     "goals": 19,
+     "xG": 19.3108
+    }
+   },
+   "FromCorner": {
+    "shots": 25,
+    "goals": 3,
+    "xG": 2.0326,
+    "against": {
+     "shots": 28,
+     "goals": 3,
+     "xG": 2.3928
+    }
+   },
+   "SetPiece": {
+    "shots": 14,
+    "goals": 2,
+    "xG": 1.5443,
+    "against": {
+     "shots": 15,
+     "goals": 1,
+     "xG": 1.1999
+    }
+   },
+   "DirectFreekick": {
+    "shots": 2,
+    "goals": 1,
+    "xG": 0.1394,
+    "against": {
+     "shots": 9,
+     "goals": 1,
+     "xG": 0.43
+    }
+   },
+   "Penalty": {
+    "shots": 2,
+    "goals": 3,
+    "xG": 1.5468,
+    "against": {
+     "shots": 2,
+     "goals": 1,
+     "xG": 1.5773
+    }
+   }
+  }
+ },
+ {
+  "team": "Crystal Palace",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 148,
+    "goals": 12,
+    "xG": 12.4448,
+    "against": {
+     "shots": 163,
+     "goals": 15,
+     "xG": 14.3725
+    }
+   },
+   "FromCorner": {
+    "shots": 37,
+    "goals": 3,
+    "xG": 3.4638,
+    "against": {
+     "shots": 38,
+     "goals": 3,
+     "xG": 2.8029
+    }
+   },
+   "SetPiece": {
+    "shots": 11,
+    "goals": 2,
+    "xG": 1.2704,
+    "against": {
+     "shots": 14,
+     "goals": 0,
+     "xG": 1.3146
+    }
+   },
+   "DirectFreekick": {
+    "shots": 7,
+    "goals": 2,
+    "xG": 0.2982,
+    "against": {
+     "shots": 8,
+     "goals": 1,
+     "xG": 0.4312
+    }
+   },
+   "Penalty": {
+    "shots": 0,
+    "goals": 0,
+    "xG": 0.0,
+    "against": {
+     "shots": 1,
+     "goals": 1,
+     "xG": 0.7608
+    }
+   }
+  }
+ },
+ {
+  "team": "Everton",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 179,
+    "goals": 19,
+    "xG": 20.0946,
+    "against": {
+     "shots": 180,
+     "goals": 19,
+     "xG": 19.1323
+    }
+   },
+   "FromCorner": {
+    "shots": 35,
+    "goals": 1,
+    "xG": 2.8676,
+    "against": {
+     "shots": 43,
+     "goals": 5,
+     "xG": 4.2499
+    }
+   },
+   "SetPiece": {
+    "shots": 24,
+    "goals": 1,
+    "xG": 2.5794,
+    "against": {
+     "shots": 14,
+     "goals": 1,
+     "xG": 1.5583
+    }
+   },
+   "DirectFreekick": {
+    "shots": 6,
+    "goals": 0,
+    "xG": 0.2783,
+    "against": {
+     "shots": 7,
+     "goals": 0,
+     "xG": 0.3345
+    }
+   },
+   "Penalty": {
+    "shots": 1,
+    "goals": 1,
+    "xG": 0.7618,
+    "against": {
+     "shots": 3,
+     "goals": 3,
+     "xG": 2.3396
+    }
+   }
+  }
+ },
+ {
+  "team": "Fulham",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 186,
+    "goals": 19,
+    "xG": 18.0095,
+    "against": {
+     "shots": 184,
+     "goals": 15,
+     "xG": 15.6824
+    }
+   },
+   "FromCorner": {
+    "shots": 34,
+    "goals": 2,
+    "xG": 2.0654,
+    "against": {
+     "shots": 23,
+     "goals": 3,
+     "xG": 1.9399
+    }
+   },
+   "SetPiece": {
+    "shots": 12,
+    "goals": 1,
+    "xG": 0.9434,
+    "against": {
+     "shots": 11,
+     "goals": 1,
+     "xG": 1.0761
+    }
+   },
+   "DirectFreekick": {
+    "shots": 9,
+    "goals": 0,
+    "xG": 0.5718,
+    "against": {
+     "shots": 2,
+     "goals": 0,
+     "xG": 0.0949
+    }
+   },
+   "Penalty": {
+    "shots": 0,
+    "goals": 0,
+    "xG": 0.0,
+    "against": {
+     "shots": 0,
+     "goals": 0,
+     "xG": 0.0
+    }
+   }
+  }
+ },
+ {
+  "team": "Leeds",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 184,
+    "goals": 18,
+    "xG": 19.1812,
+    "against": {
+     "shots": 155,
+     "goals": 15,
+     "xG": 15.2045
+    }
+   },
+   "FromCorner": {
+    "shots": 33,
+    "goals": 2,
+    "xG": 2.6502,
+    "against": {
+     "shots": 34,
+     "goals": 5,
+     "xG": 3.2321
+    }
+   },
+   "SetPiece": {
+    "shots": 16,
+    "goals": 3,
+    "xG": 1.8582,
+    "against": {
+     "shots": 14,
+     "goals": 0,
+     "xG": 1.568
+    }
+   },
+   "DirectFreekick": {
+    "shots": 3,
+    "goals": 0,
+    "xG": 0.1553,
+    "against": {
+     "shots": 5,
+     "goals": 0,
+     "xG": 0.2643
+    }
+   },
+   "Penalty": {
+    "shots": 2,
+    "goals": 3,
+    "xG": 1.567,
+    "against": {
+     "shots": 1,
+     "goals": 1,
+     "xG": 0.7882
+    }
+   }
+  }
+ },
+ {
+  "team": "Liverpool",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 166,
+    "goals": 15,
+    "xG": 14.2294,
+    "against": {
+     "shots": 179,
+     "goals": 17,
+     "xG": 15.8922
+    }
+   },
+   "FromCorner": {
+    "shots": 30,
+    "goals": 2,
+    "xG": 2.8619,
+    "against": {
+     "shots": 39,
+     "goals": 3,
+     "xG": 3.6386
+    }
+   },
+   "SetPiece": {
+    "shots": 21,
+    "goals": 2,
+    "xG": 2.5138,
+    "against": {
+     "shots": 21,
+     "goals": 1,
+     "xG": 1.6755
+    }
+   },
+   "DirectFreekick": {
+    "shots": 7,
+    "goals": 0,
+    "xG": 0.2841,
+    "against": {
+     "shots": 9,
+     "goals": 0,
+     "xG": 0.5499
+    }
+   },
+   "Penalty": {
+    "shots": 4,
+    "goals": 3,
+    "xG": 3.1149,
+    "against": {
+     "shots": 0,
+     "goals": 1,
+     "xG": 0.0
+    }
+   }
+  }
+ },
+ {
+  "team": "Manchester City",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 149,
+    "goals": 17,
+    "xG": 17.7113,
+    "against": {
+     "shots": 153,
+     "goals": 15,
+     "xG": 13.9042
+    }
+   },
+   "FromCorner": {
+    "shots": 23,
+    "goals": 1,
+    "xG": 1.6288,
+    "against": {
+     "shots": 31,
+     "goals": 3,
+     "xG": 2.9135
+    }
+   },
+   "SetPiece": {
+    "shots": 16,
+    "goals": 2,
+    "xG": 1.4448,
+    "against": {
+     "shots": 24,
+     "goals": 3,
+     "xG": 2.3647
+    }
+   },
+   "DirectFreekick": {
+    "shots": 3,
+    "goals": 1,
+    "xG": 0.1451,
+    "against": {
+     "shots": 4,
+     "goals": 0,
+     "xG": 0.211
+    }
+   },
+   "Penalty": {
+    "shots": 0,
+    "goals": 1,
+    "xG": 0.0,
+    "against": {
+     "shots": 0,
+     "goals": 0,
+     "xG": 0.0
+    }
+   }
+  }
+ },
+ {
+  "team": "Manchester United",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 153,
+    "goals": 17,
+    "xG": 17.5202,
+    "against": {
+     "shots": 163,
+     "goals": 19,
+     "xG": 19.5229
+    }
+   },
+   "FromCorner": {
+    "shots": 26,
+    "goals": 1,
+    "xG": 2.2066,
+    "against": {
+     "shots": 40,
+     "goals": 2,
+     "xG": 2.7815
+    }
+   },
+   "SetPiece": {
+    "shots": 13,
+    "goals": 0,
+    "xG": 1.0802,
+    "against": {
+     "shots": 17,
+     "goals": 2,
+     "xG": 1.7244
+    }
+   },
+   "DirectFreekick": {
+    "shots": 5,
+    "goals": 0,
+    "xG": 0.2435,
+    "against": {
+     "shots": 4,
+     "goals": 1,
+     "xG": 0.1925
+    }
+   },
+   "Penalty": {
+    "shots": 2,
+    "goals": 0,
+    "xG": 1.5222,
+    "against": {
+     "shots": 4,
+     "goals": 2,
+     "xG": 3.1061
+    }
+   }
+  }
+ },
+ {
+  "team": "Newcastle United",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 180,
+    "goals": 16,
+    "xG": 16.1689,
+    "against": {
+     "shots": 175,
+     "goals": 19,
+     "xG": 18.5956
+    }
+   },
+   "FromCorner": {
+    "shots": 30,
+    "goals": 2,
+    "xG": 2.9644,
+    "against": {
+     "shots": 24,
+     "goals": 2,
+     "xG": 2.3831
+    }
+   },
+   "SetPiece": {
+    "shots": 12,
+    "goals": 1,
+    "xG": 1.0828,
+    "against": {
+     "shots": 9,
+     "goals": 0,
+     "xG": 1.0066
+    }
+   },
+   "DirectFreekick": {
+    "shots": 6,
+    "goals": 0,
+    "xG": 0.3175,
+    "against": {
+     "shots": 8,
+     "goals": 1,
+     "xG": 0.5289
+    }
+   },
+   "Penalty": {
+    "shots": 2,
+    "goals": 2,
+    "xG": 1.5559,
+    "against": {
+     "shots": 0,
+     "goals": 0,
+     "xG": 0.0
+    }
+   }
+  }
+ },
+ {
+  "team": "Nottingham Forest",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 177,
+    "goals": 14,
+    "xG": 14.1856,
+    "against": {
+     "shots": 162,
+     "goals": 19,
+     "xG": 19.2626
+    }
+   },
+   "FromCorner": {
+    "shots": 25,
+    "goals": 3,
+    "xG": 1.5344,
+    "against": {
+     "shots": 24,
+     "goals": 0,
+     "xG": 1.7823
+    }
+   },
+   "SetPiece": {
+    "shots": 20,
+    "goals": 1,
+    "xG": 1.4839,
+    "against": {
+     "shots": 14,
+     "goals": 2,
+     "xG": 1.1537
+    }
+   },
+   "DirectFreekick": {
+    "shots": 3,
+    "goals": 0,
+    "xG": 0.1438,
+    "against": {
+     "shots": 8,
+     "goals": 0,
+     "xG": 0.4608
+    }
+   },
+   "Penalty": {
+    "shots": 2,
+    "goals": 1,
+    "xG": 1.5383,
+    "against": {
+     "shots": 4,
+     "goals": 4,
+     "xG": 3.1549
+    }
+   }
+  }
+ },
+ {
+  "team": "Sunderland",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 139,
+    "goals": 15,
+    "xG": 14.7759,
+    "against": {
+     "shots": 169,
+     "goals": 19,
+     "xG": 18.6867
+    }
+   },
+   "FromCorner": {
+    "shots": 33,
+    "goals": 3,
+    "xG": 2.1773,
+    "against": {
+     "shots": 38,
+     "goals": 3,
+     "xG": 2.5
+    }
+   },
+   "SetPiece": {
+    "shots": 24,
+    "goals": 3,
+    "xG": 2.4328,
+    "against": {
+     "shots": 24,
+     "goals": 2,
+     "xG": 1.8472
+    }
+   },
+   "DirectFreekick": {
+    "shots": 2,
+    "goals": 0,
+    "xG": 0.1296,
+    "against": {
+     "shots": 5,
+     "goals": 0,
+     "xG": 0.2128
+    }
+   },
+   "Penalty": {
+    "shots": 2,
+    "goals": 1,
+    "xG": 1.5776,
+    "against": {
+     "shots": 3,
+     "goals": 3,
+     "xG": 2.3303
+    }
+   }
+  }
+ },
+ {
+  "team": "Tottenham",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 188,
+    "goals": 20,
+    "xG": 20.1586,
+    "against": {
+     "shots": 120,
+     "goals": 11,
+     "xG": 11.7934
+    }
+   },
+   "FromCorner": {
+    "shots": 34,
+    "goals": 2,
+    "xG": 3.2611,
+    "against": {
+     "shots": 34,
+     "goals": 3,
+     "xG": 2.1298
+    }
+   },
+   "SetPiece": {
+    "shots": 16,
+    "goals": 3,
+    "xG": 1.7674,
+    "against": {
+     "shots": 15,
+     "goals": 1,
+     "xG": 1.597
+    }
+   },
+   "DirectFreekick": {
+    "shots": 9,
+    "goals": 0,
+    "xG": 0.4934,
+    "against": {
+     "shots": 9,
+     "goals": 0,
+     "xG": 0.6058
+    }
+   },
+   "Penalty": {
+    "shots": 0,
+    "goals": 0,
+    "xG": 0.0,
+    "against": {
+     "shots": 0,
+     "goals": 0,
+     "xG": 0.0
+    }
+   }
+  }
+ },
+ {
+  "team": "West Ham",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 158,
+    "goals": 15,
+    "xG": 16.5657,
+    "against": {
+     "shots": 181,
+     "goals": 14,
+     "xG": 14.9192
+    }
+   },
+   "FromCorner": {
+    "shots": 39,
+    "goals": 2,
+    "xG": 2.4952,
+    "against": {
+     "shots": 33,
+     "goals": 2,
+     "xG": 2.3639
+    }
+   },
+   "SetPiece": {
+    "shots": 22,
+    "goals": 3,
+    "xG": 2.0525,
+    "against": {
+     "shots": 25,
+     "goals": 3,
+     "xG": 1.9991
+    }
+   },
+   "DirectFreekick": {
+    "shots": 9,
+    "goals": 0,
+    "xG": 0.3647,
+    "against": {
+     "shots": 9,
+     "goals": 0,
+     "xG": 0.6284
+    }
+   },
+   "Penalty": {
+    "shots": 1,
+    "goals": 0,
+    "xG": 0.7622,
+    "against": {
+     "shots": 4,
+     "goals": 3,
+     "xG": 3.0714
+    }
+   }
+  }
+ },
+ {
+  "team": "Wolverhampton Wanderers",
+  "matches": 15,
+  "situation": {
+   "OpenPlay": {
+    "shots": 185,
+    "goals": 16,
+    "xG": 16.8688,
+    "against": {
+     "shots": 166,
+     "goals": 16,
+     "xG": 14.8164
+    }
+   },
+   "FromCorner": {
+    "shots": 33,
+    "goals": 1,
+    "xG": 2.5002,
+    "against": {
+     "shots": 33,
+     "goals": 3,
+     "xG": 2.8797
+    }
+   },
+   "SetPiece": {
+    "shots": 12,
+    "goals": 1,
+    "xG": 1.0897,
+    "against": {
+     "shots": 11,
+     "goals": 0,
+     "xG": 1.2321
+    }
+   },
+   "DirectFreekick": {
+    "shots": 7,
+    "goals": 0,
+    "xG": 0.4562,
+    "against": {
+     "shots": 5,
+     "goals": 2,
+     "xG": 0.307
+    }
+   },
+   "Penalty": {
+    "shots": 2,
+    "goals": 0,
+    "xG": 1.5352,
+    "against": {
+     "shots": 3,
+     "goals": 3,
+     "xG": 2.3699
+    }
+   }
+  }
+ }
+]
