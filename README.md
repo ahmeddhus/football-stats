@@ -48,11 +48,27 @@ python -m fstats xg --league La_liga --season 2024 --situation corners --side fo
 
 Images go to `output/`; the command also prints the full ranked table as JSON.
 
+### Compare seasons
+
+```bash
+# One team, last season vs this season, per match, with league averages and ranks
+python -m fstats compare --team Arsenal --situations corners,set_pieces
+
+# Every team's change between two seasons (per match), one team highlighted
+python -m fstats change --situation corners --team Arsenal
+```
+
+`compare` takes `--seasons` (default `last current`, or start years) and `--situations`
+(comma-separated). `change` takes `--situation`, `--to-season` (default `current`) and
+`--from-season` (default: the season before); teams not in the league both seasons are
+left out and listed. Both always use one source for every season, because Understat and
+FotMob xG aren't comparable.
+
 | Option | Values |
 |---|---|
 | `--league` | `EPL`, `La_liga`, `Bundesliga`, `Serie_A`, `Ligue_1`, `RFPL`, `Championship`, `Eredivisie`, `Primeira_Liga`, `Saudi_Pro_League`, `Egyptian_Premier_League`, `MLS`, `Champions_League`, `Europa_League` |
 | `--source` | `auto` (default: Understat, else FotMob), `understat`, `fotmob` |
-| `--season` | `current` (default) or the start year, e.g. `2025` for 2025/26 |
+| `--season` | `current` (default), `last`, or the start year, e.g. `2025` for 2025/26 |
 | `--situation` | `set_pieces` (corners + indirect + direct FKs), `set_pieces_incl_pens`, `corners`, `indirect_set_pieces`, `direct_free_kicks`, `penalties`, `open_play`, `non_penalty`, `all` |
 | `--side` | `against` (conceded) or `for` (created) |
 | `--stat` | `xG`, `goals`, `shots` |
@@ -75,6 +91,7 @@ fstats/leagues.py             leagues and which source covers each
 fstats/sources/understat.py   fetch + cache Understat data
 fstats/sources/fotmob.py      fetch + cache FotMob shot maps, add them up per team
 fstats/metrics.py             situations, grouping, ranking, team-name matching
+fstats/compare.py             season comparison and season-to-season change
 fstats/charts.py              PNG rendering (light/dark)
 fstats/cli.py                 `python -m fstats ...`
 .claude/skills/football-stats the plain-English skill

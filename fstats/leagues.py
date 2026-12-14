@@ -22,4 +22,4 @@ LEAGUES = {
     "MLS": {"name": "MLS", "understat": None, "fotmob": 130, "calendar": True},
 }
 
-SOURCE_NAMES = {"understat": "Understat", "fotmob": "FotMob (Opta xG)", "sample": "sample"}
+SOURCE_NAMES = {"understat": "Understat", "fotmob": "FotMob (Opta xG)", "sample": "SAMPLE DATA, NOT REAL STATISTICS"}

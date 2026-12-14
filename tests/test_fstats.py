@@ -119,3 +119,68 @@ def test_calendar_seasons():
 def test_spurs_alias_matches_fotmob_name():
     assert metrics.match_team("Spurs", ["Tottenham Hotspur", "Arsenal"]) == "Tottenham Hotspur"
     assert metrics.match_team("brighton", ["Brighton & Hove Albion", "Arsenal"]) == "Brighton & Hove Albion"
+
+
+# ---- Season comparison / change ----
+import copy  # noqa: E402
+
+from fstats import compare  # noqa: E402
+
+
+def _later_season():
+    """Sample data with Arsenal conceding double from corners, and one team swapped out."""
+    later = copy.deepcopy(SAMPLE)
+    for t in later:
+        if t["team"] == "Arsenal":
+            t["situation"]["FromCorner"]["against"]["xG"] *= 2
+    later[-1]["team"] = "Promoted FC"
+    return later
+
+
+def test_compare_team_values_ranks_and_averages():
+    data = {2025: SAMPLE, 2026: _later_season()}
+    comp = compare.compare_team(data, league="EPL", team="arsenal", groups=["corners", "set_pieces"],
+                                side="against", stat="xG", source="sample", calendar=False)
+    before, after = comp.seasons
+    arsenal = next(t for t in SAMPLE if t["team"] == "Arsenal")
+    corners = arsenal["situation"]["FromCorner"]["against"]["xG"] / arsenal["matches"]
+    assert comp.team == "Arsenal"
+    assert before.values["corners"] == pytest.approx(corners)
+    assert after.values["corners"] == pytest.approx(2 * corners)
+    assert after.ranks["corners"] <= before.ranks["corners"]
+    avg = sum(t["situation"]["FromCorner"]["against"]["xG"] / t["matches"] for t in SAMPLE) / len(SAMPLE)
+    assert before.averages["corners"] == pytest.approx(avg)
+
+
+def test_change_table_only_teams_in_both_seasons():
+    ch = compare.change_table(SAMPLE, _later_season(), league="EPL", group="corners", side="against",
+                              stat="xG", source="sample", calendar=False, season_before=2025,
+                              season_after=2026, team="Arsenal")
+    assert ch.left_out == ["Promoted FC"]
+    assert len(ch.rows) == len(SAMPLE) - 1
+    assert ch.rows[0][0] == "Arsenal"          # only team that changed, and it went up
+    assert all(r[3] == 0 for r in ch.rows[1:])
+    assert ch.to_dict()["focus"]["rank"] == 1
+
+
+def test_compare_and_change_render(tmp_path):
+    data = {2025: SAMPLE, 2026: _later_season()}
+    comp = compare.compare_team(data, league="EPL", team="Arsenal", groups=["corners", "set_pieces"],
+                                side="against", stat="xG", source="sample", calendar=False)
+    ch = compare.change_table(SAMPLE, _later_season(), league="EPL", group="set_pieces", side="against",
+                              stat="xG", source="sample", calendar=False, season_before=2025,
+                              season_after=2026, team="Arsenal")
+    for path in (charts.render_compare(comp, tmp_path / "a.png"),
+                 charts.render_change(ch, tmp_path / "b.png", theme="dark")):
+        assert path.read_bytes()[:4] == b"\x89PNG"
+
+
+def test_cli_compare_and_change_sample(tmp_path, capsys):
+    assert main(["compare", "--sample", "--team", "Spurs", "--out", str(tmp_path / "c.png")]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["team"] == "Tottenham" and len(data["seasons"]) == 2
+    assert main(["change", "--sample", "--situation", "corners", "--team", "Arsenal",
+                 "--out", str(tmp_path / "d.png")]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["focus"]["change"] == 0     # same sample data both seasons
+    assert (tmp_path / "c.png").exists() and (tmp_path / "d.png").exists()

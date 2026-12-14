@@ -118,12 +118,154 @@ def render(res: Result, out: Path, theme: str = "light") -> Path:
 
     foot = f"Data: {SOURCE_NAMES.get(res.source, res.source)} · generated {date.today():%d %b %Y}"
     if res.sample:
-        foot = "SAMPLE DATA, NOT REAL STATISTICS · " + foot
+        foot = f"SAMPLE DATA, NOT REAL STATISTICS · generated {date.today():%d %b %Y}"
     fig.text(0.02, 0.2 / fig_h, foot, fontsize=8, color=th["muted"],
              fontweight="bold" if res.sample else "normal")
 
     top = 1 - (1.55 if len(parts) > 1 else 1.2) / fig_h
     fig.subplots_adjust(left=0.24, right=0.97, top=top, bottom=0.55 / fig_h)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, facecolor=th["surface"])
+    plt.close(fig)
+    return out
+
+
+# ---- Season comparison and change charts --------------------------------------
+
+SEASON_COLOURS = {"light": ["#257de0", "#f47230"], "dark": ["#338ced", "#e76624"]}
+CHANGE_COLOURS = {"light": {"worse": "#ec4647", "better": "#257de0"},
+                  "dark": {"worse": "#eb6263", "better": "#338ced"}}
+
+
+def _setup(figsize, th):
+    fig, ax = plt.subplots(figsize=figsize, dpi=200)
+    fig.patch.set_facecolor(th["surface"])
+    ax.set_facecolor(th["surface"])
+    for s in ax.spines.values():
+        s.set_visible(False)
+    return fig, ax
+
+
+def _what(side: str, stat: str) -> str:
+    what = stat if stat == "xG" else STATS[stat].lower()
+    return f"{what} {'conceded' if side == 'against' else 'created'}"
+
+
+def _group_name(g: str) -> str:
+    name = GROUP_LABELS[g]
+    return name[0].upper() + name[1:]
+
+
+def render_compare(comp, out: Path, theme: str = "light") -> Path:
+    """Grouped bars: one team's per-match value per situation, per season, with league averages."""
+    th = THEMES[theme]
+    seasons = comp.seasons[-2:] if len(comp.seasons) > 2 else comp.seasons
+    colours = SEASON_COLOURS[theme]
+    groups = comp.groups
+    fig, ax = _setup((max(7.5, 3 + 2.4 * len(groups)), 5.6), th)
+    n = len(seasons)
+    w = 0.7 / n
+    top = 0.0
+    for i, s in enumerate(seasons):
+        xs = [x + (i - (n - 1) / 2) * (w + 0.02) for x in range(len(groups))]
+        vals = [s.values[g] for g in groups]
+        label = f"{season_label(s.season, comp.calendar)} ({s.matches} matches)"
+        ax.bar(xs, vals, w, color=colours[i % len(colours)], label=label, zorder=2)
+        for x, g, v in zip(xs, groups, vals):
+            avg = s.averages[g]
+            top = max(top, v, avg)
+            ax.text(x, v, f"{v:.2f}\n", ha="center", va="bottom", fontsize=11,
+                    fontweight="bold", color=th["text"], linespacing=0.9)
+            r = s.ranks[g]
+            rank_txt = "the most" if r == 1 else "the fewest" if r == s.teams else f"{ordinal(r)} most"
+            ax.text(x, 0, f"\n{rank_txt}", ha="center", va="top", fontsize=8.5,
+                    color=th["muted"])
+            ax.plot([x - w / 2, x + w / 2], [avg, avg], color=th["text"], lw=1.6,
+                    ls=(0, (3, 2)), zorder=3)
+    ax.plot([], [], color=th["text"], lw=1.6, ls=(0, (3, 2)), label="League average that season")
+    ax.set_xticks(range(len(groups)))
+    ax.set_xticklabels(["\n\n" + _group_name(g) for g in groups], fontsize=11.5, color=th["text"])
+    ax.tick_params(axis="y", colors=th["muted"], labelsize=9, length=0)
+    ax.tick_params(axis="x", length=0)
+    ax.grid(axis="y", color=th["grid"], lw=0.8, zorder=1)
+    ax.set_ylim(0, top * 1.12 or 1)
+
+    league = LEAGUES.get(comp.league, {}).get("name", comp.league)
+    title = f"{comp.team}: {_what(comp.side, comp.stat)} per match"
+    fig.text(0.03, 0.955, title, fontsize=15, fontweight="bold", color=th["text"], va="top")
+    better = "fewer is better" if comp.side == "against" else "more is better"
+    fig.text(0.03, 0.895, f"{league} · {' vs '.join(season_label(s.season, comp.calendar) for s in seasons)}"
+             f" · {better} · rank among {seasons[-1].teams} teams under each bar",
+             fontsize=10, color=th["muted"], va="top")
+    fig.legend(loc="upper left", bbox_to_anchor=(0.03, 0.85), ncol=n + 1, frameon=False,
+               fontsize=9, labelcolor=th["text"])
+    notes = []
+    if any(g.startswith("set_pieces") for g in groups):
+        notes.append("Set pieces = corners + indirect set pieces + direct free kicks"
+                     + ("" if "set_pieces_incl_pens" in groups else "; penalties excluded"))
+    notes.append(f"Data: {SOURCE_NAMES.get(comp.source, comp.source)} · generated {date.today():%d %b %Y}")
+    fig.text(0.03, 0.02, " · ".join(notes), fontsize=7.5, color=th["muted"])
+    fig.subplots_adjust(left=0.08, right=0.97, top=0.75, bottom=0.17)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, facecolor=th["surface"])
+    plt.close(fig)
+    return out
+
+
+def render_change(ch, out: Path, theme: str = "light") -> Path:
+    """Diverging bars: each team's change in a per-match value between two seasons."""
+    th = THEMES[theme]
+    cols = CHANGE_COLOURS[theme]
+    rows = ch.rows
+    n = len(rows)
+    fig_h = 2.4 + 0.36 * n
+    fig, ax = _setup((9.5, fig_h), th)
+    ys = list(range(n))[::-1]
+    worse_if_up = ch.side == "against"
+    for y, (team, _b, _a, c) in zip(ys, rows):
+        if team == ch.focus:
+            ax.axhspan(y - 0.5, y + 0.5, color=th["band"], lw=0, zorder=0)
+        worse = (c > 0) == worse_if_up and c != 0
+        ax.barh(y, c, 0.62, color=cols["worse"] if worse else cols["better"], zorder=2)
+        pad = max(abs(r[3]) for r in rows) * 0.02
+        ax.text(c + (pad if c >= 0 else -pad), y, f"{c:+.2f}", va="center",
+                ha="left" if c >= 0 else "right", fontsize=9, color=th["text"],
+                fontweight="bold" if team == ch.focus else "normal")
+    ax.set_yticks(ys)
+    ax.set_yticklabels([r[0] for r in rows], fontsize=9.5, color=th["text"])
+    for lbl in ax.get_yticklabels():
+        if lbl.get_text() == ch.focus:
+            lbl.set_fontweight("bold")
+    ax.axvline(0, color=th["muted"], lw=1, zorder=3)
+    lim = max(abs(r[3]) for r in rows) * 1.25 or 1
+    ax.set_xlim(-lim, lim)
+    ax.set_ylim(-0.6, n - 0.4)
+    ax.tick_params(axis="x", colors=th["muted"], labelsize=8.5, length=0)
+    ax.tick_params(axis="y", length=0, pad=6)
+    ax.grid(axis="x", color=th["grid"], lw=0.8, zorder=1)
+
+    league = LEAGUES.get(ch.league, {}).get("name", ch.league)
+    s_from, s_to = season_label(ch.before, ch.calendar), season_label(ch.after, ch.calendar)
+    title = f"Change in {_what(ch.side, ch.stat)} from {GROUP_LABELS[ch.group]} per match"
+    fig.text(0.02, 1 - 0.3 / fig_h, _cap(title), fontsize=15, fontweight="bold",
+             color=th["text"], va="top")
+    sub = f"{league} · {s_to} vs {s_from}"
+    if ch.focus:
+        i = [r[0] for r in rows].index(ch.focus)
+        c = rows[i][3]
+        word = "rise" if c > 0 else "fall"
+        pos = (i + 1) if c > 0 else (n - i)
+        sub += f" · {ch.focus}: {c:+.2f}, the {'biggest' if pos == 1 else ordinal(pos) + ' biggest'} {word} of {n} teams"
+    fig.text(0.02, 1 - 0.75 / fig_h, sub, fontsize=10.5, color=th["muted"], va="top")
+    worse_word = "more" if worse_if_up else "less"
+    fig.text(0.02, 1 - 1.12 / fig_h,
+             f"Red = {_what(ch.side, ch.stat).split(' ')[1]} {worse_word} than {s_from} (worse), blue = better",
+             fontsize=9, color=th["muted"], va="top")
+    foot = f"Data: {SOURCE_NAMES.get(ch.source, ch.source)} · generated {date.today():%d %b %Y}"
+    if ch.left_out:
+        foot = f"Not in both seasons, left out: {', '.join(ch.left_out)} · " + foot
+    fig.text(0.02, 0.22 / fig_h, foot, fontsize=7.5, color=th["muted"])
+    fig.subplots_adjust(left=0.24, right=0.96, top=1 - 1.55 / fig_h, bottom=0.6 / fig_h)
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, facecolor=th["surface"])
     plt.close(fig)

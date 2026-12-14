@@ -61,7 +61,37 @@ The chart footer and the JSON `source` field say which one was used.
 If the question is ambiguous (e.g. "free kicks" could mean direct or all set
 pieces), pick the most likely option and say which one you used.
 
-## 2. Run it
+## 2. Pick the command
+
+| The question asks for | Command |
+|---|---|
+| a ranking of every team in one season ("which team conceded the most...") | `xg` |
+| one team this season vs last season (or any seasons) | `compare --team <team>` |
+| how every team changed between two seasons ("who got worse at corners?") | `change` |
+
+`compare` options: `--seasons last current` (default; or start years like `2024 2025 2026`),
+`--situations corners,set_pieces` (default; comma-separated situation names from the
+table above), plus `--league --side --stat --theme --source`. Values are always per
+match, and the chart shows the league average and the team's rank in each season.
+
+`change` options: `--situation` (one), `--to-season current` and `--from-season`
+(default: the season before), `--team` to highlight, plus `--league --side --stat
+--theme --source`. Values are per match; teams not in the league both seasons
+(promoted/relegated) are left out and listed. Red = worse, blue = better.
+
+Both seasons are always taken from the same source, because Understat and FotMob
+xG are not comparable with each other.
+
+Examples:
+
+```bash
+python -m fstats compare --team Arsenal                                   # corners + set pieces, last vs this season
+python -m fstats compare --team Liverpool --situations open_play --seasons 2024 2025 current
+python -m fstats change --situation corners --team Arsenal                # every team, this vs last season
+python -m fstats change --league La_liga --situation set_pieces --side for
+```
+
+## 3. Run it
 
 From the repo root (install once with `pip install -r requirements.txt`):
 
@@ -82,7 +112,9 @@ If it prints `{"error": ...}`:
   (stamped "SAMPLE DATA") only when the user explicitly asks for a test image.
 - **No team matches**: the error lists the valid team names; pick the right one and rerun.
 
-## 3. Answer
+## 4. Answer
+
+If the user asks for numbers only / no chart, answer from the JSON and don't send the image.
 
 1. Show the image to the user (send the PNG file if a file-sending tool is
    available, otherwise give its path).
